@@ -4,7 +4,7 @@ metadata:
   labels:
     app: {{ .Values.appName }}
   name: {{ .Values.appName }}
-  namespace: {{ .Values.servingNnamespace }}
+  namespace: {{ .Values.servingNamespace }}
 spec:
   replicas: {{ .Values.numReplicas }}
   selector:

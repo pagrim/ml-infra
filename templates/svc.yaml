@@ -4,11 +4,12 @@ metadata:
   labels:
     app: {{ .Values.appName }}
   name: {{ .Values.appName }}
+  namespace: {{ .Values.servingNamespace }}
 spec:
   ports:
-  - port: {{ .Values.port }}
+  - port: {{ .Values.ports.port }}
     protocol: TCP
-    targetPort: {{ .Values.targetPort }}
+    targetPort: {{ .Values.ports.targetPort }}
   selector:
     app: {{ .Values.appName }}
   type: ClusterIP

@@ -1,7 +1,7 @@
 appName: ml
 numReplicas: 2
 image:
-  name: resnet
+  name: resnet-inference
   tag: latest
 servingNamespace: serving
 ports:
