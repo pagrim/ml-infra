@@ -1,0 +1,9 @@
+appName: ml
+numReplicas: 2
+image:
+  name: resnet
+  tag: latest
+servingNamespace: serving
+ports:
+  targetPort: 80
+  port: 80
