@@ -5,5 +5,5 @@ image:
   tag: local
 servingNamespace: serving
 ports:
-  targetPort: 80
+  targetPort: 8000
   port: 80
