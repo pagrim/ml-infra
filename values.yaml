@@ -2,7 +2,7 @@ appName: ml
 numReplicas: 2
 image:
   name: resnet-inference
-  tag: latest
+  tag: local
 servingNamespace: serving
 ports:
   targetPort: 80

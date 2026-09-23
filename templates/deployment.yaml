@@ -20,4 +20,7 @@ spec:
       - image: "{{ .Values.image.name }}:{{ .Values.image.tag }}"
         name: {{ .Values.image.name }}
         resources: {}
+        env:
+          - name: TORCH_HUB_DIR
+            value: src/torch_models/
 status: {}
