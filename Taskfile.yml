@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+tasks:
+  default:
+    desc: List all tasks
+    cmds:
+      - task --list-all
+
+  deploy-helm:
+    desc: Deploy ml-chart resources to release 'ml' with helm
+    cmds:
+      - helm install ml ml-chart
+
+  deploy-ingress:
+    desc: Deploy ingress resource, intended for minikube deployment
+    cmds:
+      - kubectl apply -f k8s/ingress.yaml
+
+  send-local-request:
+    desc: Send a local inference request via minikube. Usage IMG_URL=https://www.myimg.com task send-local-request
+    cmds:
+      - >
+        curl --resolve "model-serving.ml:80:$(minikube ip)" -X POST
+        -H "Content-Type: application/json"
+        http://model-serving.ml:80/predict
+        -d '{"image_url":"{{.IMG_URL}}"}'
