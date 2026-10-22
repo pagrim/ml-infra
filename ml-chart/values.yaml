@@ -4,6 +4,7 @@ image:
   name: resnet-inference
   tag: local
 servingNamespace: serving
+trainingNamespace: training
 ports:
   targetPort: 8000
   port: 80
