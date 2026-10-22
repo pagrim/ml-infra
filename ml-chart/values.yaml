@@ -8,3 +8,5 @@ trainingNamespace: training
 ports:
   targetPort: 8000
   port: 80
+pvName: training-data
+pvcName: resnet-training
