@@ -4,7 +4,7 @@ metadata:
   name: {{ .Values.pvcName }}
   namespace: {{ .Values.trainingNamespace }}
 spec:
-  storageClassName: manual
+  storageClassName: standard
   accessModes:
     - ReadWriteMany
   resources:
