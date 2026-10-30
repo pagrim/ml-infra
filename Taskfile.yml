@@ -9,9 +9,10 @@ tasks:
       - task --list-all
 
   helm-deploy:
-    desc: Deploy ml-chart resources to release 'ml' with helm
+    desc: Deploy ml-chart and kubeflow trainer resources with helm
     cmds:
       - helm install ml ml-chart
+      - helm install -n kubeflow-system kubeflow-trainer oci://ghcr.io/kubeflow/charts/kubeflow-trainer --create-namespace --version --set runtimes.torchDistributed.enabled=true
 
   helm-upgrade:
     desc: Upgrade helm release 'ml' from the chart ml-chart
