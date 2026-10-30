@@ -8,10 +8,15 @@ tasks:
     cmds:
       - task --list-all
 
-  deploy-helm:
+  helm-deploy:
     desc: Deploy ml-chart resources to release 'ml' with helm
     cmds:
       - helm install ml ml-chart
+
+  helm-upgrade:
+    desc: Upgrade helm release 'ml' from the chart ml-chart
+    cmds:
+     - helm upgrade ml ml-chart
 
   deploy-ingress:
     desc: Deploy ingress resource, intended for minikube deployment
