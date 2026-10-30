@@ -26,3 +26,8 @@ tasks:
         -H "Content-Type: application/json"
         http://model-serving.ml:80/predict
         -d '{"image_url":"{{.IMG_URL}}"}'
+
+  minikube-enable-addons:
+    desc: Enable addons needed for minikube
+    cmds:
+      - minikube addons enable ingress
