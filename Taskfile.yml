@@ -9,7 +9,7 @@ tasks:
       - task --list-all
 
   helm-deploy-ml:
-    desc: Deploy ml-chart to release ml
+    desc: Deploy ml-chart to release ml. Run helm-deploy-torch-trainer first, the chart needs its CRDs
     cmds:
       - helm install ml ml-chart
 
