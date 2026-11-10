@@ -19,7 +19,7 @@ spec:
           template:
             metadata:
               labels:
-                # Required, a replicatedJob must be a trainer, model-iniitializer or dataset-initializer
+                # Required, a replicatedJob must be a trainer, model-initializer or dataset-initializer
                 trainer.kubeflow.org/trainjob-ancestor-step: trainer
             spec:
               template:
