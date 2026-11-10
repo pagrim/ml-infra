@@ -18,7 +18,7 @@ tasks:
     vars:
       VERSION: 2.3.0
     cmds:
-      - helm install -n kubeflow-system kubeflow-trainer oci://ghcr.io/kubeflow/charts/kubeflow-trainer --create-namespace --version {{.VERSION}} --set runtimes.torchDistributed.enabled=true
+      - helm install -n kubeflow-system kubeflow-trainer oci://ghcr.io/kubeflow/charts/kubeflow-trainer --create-namespace --version {{.VERSION}}
 
   helm-upgrade:
     desc: Upgrade helm release 'ml' from the chart ml-chart
