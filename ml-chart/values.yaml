@@ -4,6 +4,22 @@ image:
   name: resnet-inference
   tag: local
 servingNamespace: serving
+trainingNamespace: training
 ports:
   targetPort: 8000
   port: 80
+pvcName: training-pvc
+training:
+  runtimeName: resnet-torch
+  image:
+    name: resnet-training
+    tag: local
+  # expected UID of the user, defined in the training image Dockerfile
+  appGid: 1000
+  persistedDirs:
+    - data
+    - models
+    - training_logs
+  resources:
+    cpu: "2"
+    memory: 4Gi

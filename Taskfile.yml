@@ -8,10 +8,22 @@ tasks:
     cmds:
       - task --list-all
 
-  deploy-helm:
-    desc: Deploy ml-chart resources to release 'ml' with helm
+  helm-deploy-ml:
+    desc: Deploy ml-chart to release ml. Run helm-deploy-torch-trainer first, the chart needs its CRDs
     cmds:
       - helm install ml ml-chart
+
+  helm-deploy-torch-trainer:
+    desc: Deploy kubeflow trainer with torch runtime
+    vars:
+      VERSION: 2.3.0
+    cmds:
+      - helm install -n kubeflow-system kubeflow-trainer oci://ghcr.io/kubeflow/charts/kubeflow-trainer --create-namespace --version {{.VERSION}}
+
+  helm-upgrade:
+    desc: Upgrade helm release 'ml' from the chart ml-chart
+    cmds:
+     - helm upgrade ml ml-chart
 
   deploy-ingress:
     desc: Deploy ingress resource, intended for minikube deployment
@@ -26,3 +38,8 @@ tasks:
         -H "Content-Type: application/json"
         http://model-serving.ml:80/predict
         -d '{"image_url":"{{.IMG_URL}}"}'
+
+  minikube-enable-addons:
+    desc: Enable addons needed for minikube
+    cmds:
+      - minikube addons enable ingress
