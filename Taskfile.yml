@@ -26,9 +26,14 @@ tasks:
      - helm upgrade ml ml-chart
 
   deploy-ingress:
-    desc: Deploy ingress resource, intended for minikube deployment
+    desc: Deploy ingress resource, intended for minikube deployment. Ensure the enable-minikube-ingress task has been run.
     cmds:
       - kubectl apply -f k8s/ingress.yaml
+
+  enable-minikube-ingress:
+   desc: Enable minikube ingress addon
+   cmds:
+     - minikube addons enable ingress
 
   send-local-request:
     desc: Send a local inference request via minikube. Usage IMG_URL=https://www.myimg.com task send-local-request
