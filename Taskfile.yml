@@ -60,7 +60,7 @@ tasks:
         http://model-serving.ml:80/predict
         -d '{"image_url":"{{.IMG_URL}}"}'
 
-  minikube-enable-addons:
-    desc: Enable addons needed for minikube
+  add-host-dns:
+    desc: Enable endpoint and console hosts to be resolved locally
     cmds:
-      - minikube addons enable ingress
+      - echo "$(minikube ip) console.rustfs.ml endpoint.rustfs.ml" | sudo tee -a /etc/hosts
