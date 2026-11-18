@@ -36,6 +36,15 @@ tasks:
         --set-string secret.rustfs.access_key="$RUSTFS_ACCESS_KEY"
         --set-string secret.rustfs.secret_key="$RUSTFS_SECRET_KEY"
 
+  create-model-bucket:
+    desc: >
+      Create a RustFS bucket to store trained models. Needs RustFS deployed and the add-host-dns task run.
+      Usage RUSTFS_ACCESS_KEY=... RUSTFS_SECRET_KEY=... task create-model-bucket
+    requires:
+      vars: [RUSTFS_ACCESS_KEY, RUSTFS_SECRET_KEY]
+    cmds:
+      - uv run --no-project --with boto3 python scripts/create_bucket.py
+
   helm-upgrade:
     desc: Upgrade helm release 'ml' from the chart ml-chart
     cmds:
