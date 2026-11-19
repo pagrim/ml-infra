@@ -22,8 +22,20 @@ spec:
         name: {{ base .Values.image.name }}
         resources: {}
         env:
+          - name: AWS_ENDPOINT_URL
+            value: {{ .Values.AWSEndpointUrl }}
           - name: TORCH_HUB_DIR
             value: src/torch_models/
+          - name: AWS_ACCESS_KEY_ID
+            valueFrom:
+              secretKeyRef:
+                name: aws-keys
+                key: aws_access_key_id
+          - name: AWS_SECRET_ACCESS_KEY
+            valueFrom:
+              secretKeyRef:
+                name: aws-keys
+                key: aws_secret_access_key
       imagePullSecrets:
         - name: ghcr-secret
 status: {}
