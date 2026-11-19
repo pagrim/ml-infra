@@ -41,6 +41,20 @@ spec:
                         requests:
                           cpu: {{ .Values.training.resources.cpu | quote }}
                           memory: {{ .Values.training.resources.memory }}
+                      env:
+                        - name: AWS_ENDPOINT_URL
+                          value: {{ .Values.AWSEndpointUrl }}
+                          env:
+                        - name: AWS_ACCESS_KEY_ID
+                          valueFrom:
+                            secretKeyRef:
+                              name: aws-keys
+                              key: aws_access_key_id
+                        - name: AWS_SECRET_ACCESS_KEY
+                          valueFrom:
+                            secretKeyRef:
+                              name: aws-keys
+                              key: aws_secret_access_key
                       volumeMounts:
                         {{- range .Values.training.persistedDirs }}
                         - name: training-storage
