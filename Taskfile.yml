@@ -73,3 +73,19 @@ tasks:
     desc: Enable endpoint and console hosts to be resolved locally
     cmds:
       - echo "$(minikube ip) console.rustfs.ml endpoint.rustfs.ml" | sudo tee -a /etc/hosts
+
+  create-secrets:
+      desc: >
+        Create secrets for training and inference containers to access storage
+        Usage RUSTFS_ACCESS_KEY=... RUSTFS_SECRET_KEY=... task create-secrets
+      requires:
+        vars: [RUSTFS_ACCESS_KEY, RUSTFS_SECRET_KEY]
+      cmds:
+        - >
+          kubectl create -n training secret generic aws-keys
+          --from-literal=aws_access_key_id='$RUSTFS_ACCESS_KEY'
+          --from-literal=aws_secret_access_key_id='$RUSTFS_SECRET_KEY'
+        - >
+          kubectl create -n serving secret generic aws-keys
+          --from-literal=aws_access_key_id='$RUSTFS_ACCESS_KEY'
+          --from-literal=aws_secret_access_key_id='$RUSTFS_SECRET_KEY'
