@@ -44,7 +44,6 @@ spec:
                       env:
                         - name: AWS_ENDPOINT_URL
                           value: {{ .Values.AWSEndpointUrl }}
-                          env:
                         - name: AWS_ACCESS_KEY_ID
                           valueFrom:
                             secretKeyRef:
