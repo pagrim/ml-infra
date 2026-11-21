@@ -32,7 +32,7 @@ spec:
                       persistentVolumeClaim:
                         claimName: {{ .Values.pvcName }}
                   imagePullSecrets:
-                    - name: gchr-secret
+                    - name: ghcr-secret
                   containers:
                     - name: node
                       image: "{{ .Values.training.image.name }}:{{ .Values.training.image.tag }}"

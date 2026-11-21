@@ -25,5 +25,5 @@ spec:
           - name: TORCH_HUB_DIR
             value: src/torch_models/
       imagePullSecrets:
-        - name: gchr-secret
+        - name: ghcr-secret
 status: {}
