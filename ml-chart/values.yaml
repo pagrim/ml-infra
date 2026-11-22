@@ -25,3 +25,4 @@ training:
   resources:
     cpu: "2"
     memory: 4Gi
+AWSEndpointUrl: http://rustfs-svc.rustfs.svc.cluster.local:9000

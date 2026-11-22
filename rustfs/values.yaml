@@ -1,0 +1,28 @@
+# Values for RustFS chart
+
+mode:
+  standalone:
+    enabled: true
+  distributed:
+    enabled: false
+
+replicaCount: 1
+
+storageclass:
+  name: standard
+  dataStorageSize: 1Gi
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: console.rustfs.ml
+      paths:
+        - path: /
+          pathType: Prefix
+          servicePort: console
+    - host: endpoint.rustfs.ml
+      paths:
+        - path: /
+          pathType: Prefix
+          servicePort: endpoint

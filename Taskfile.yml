@@ -20,6 +20,31 @@ tasks:
     cmds:
       - helm install -n kubeflow-system kubeflow-trainer oci://ghcr.io/kubeflow/charts/kubeflow-trainer --create-namespace --version {{.VERSION}}
 
+  helm-deploy-rustfs:
+    desc: >
+      Install RustFS.Needs the minikube ingress addon.
+      Usage RUSTFS_ACCESS_KEY=... RUSTFS_SECRET_KEY=... task helm-deploy-rustfs
+    requires:
+      vars: [RUSTFS_ACCESS_KEY, RUSTFS_SECRET_KEY]
+    cmds:
+      - helm repo add rustfs https://charts.rustfs.com
+      - helm repo update
+      - >
+        helm upgrade --install rustfs rustfs/rustfs
+        -n rustfs --create-namespace
+        -f rustfs/values.yaml
+        --set-string secret.rustfs.access_key="$RUSTFS_ACCESS_KEY"
+        --set-string secret.rustfs.secret_key="$RUSTFS_SECRET_KEY"
+
+  create-model-bucket:
+    desc: >
+      Create a RustFS bucket to store trained models. Needs RustFS deployed and the add-host-dns task run.
+      Usage RUSTFS_ACCESS_KEY=... RUSTFS_SECRET_KEY=... task create-model-bucket
+    requires:
+      vars: [RUSTFS_ACCESS_KEY, RUSTFS_SECRET_KEY]
+    cmds:
+      - uv run --no-project --with boto3 python scripts/create_bucket.py
+
   helm-upgrade:
     desc: Upgrade helm release 'ml' from the chart ml-chart
     cmds:
@@ -44,7 +69,23 @@ tasks:
         http://model-serving.ml:80/predict
         -d '{"image_url":"{{.IMG_URL}}"}'
 
-  minikube-enable-addons:
-    desc: Enable addons needed for minikube
+  add-host-dns:
+    desc: Enable endpoint and console hosts to be resolved locally
     cmds:
-      - minikube addons enable ingress
+      - echo "$(minikube ip) console.rustfs.ml endpoint.rustfs.ml" | sudo tee -a /etc/hosts
+
+  create-secrets:
+      desc: >
+        Create secrets for training and inference containers to access storage
+        Usage RUSTFS_ACCESS_KEY=... RUSTFS_SECRET_KEY=... task create-secrets
+      requires:
+        vars: [RUSTFS_ACCESS_KEY, RUSTFS_SECRET_KEY]
+      cmds:
+        - >
+          kubectl create -n training secret generic aws-keys
+          --from-literal=aws_access_key_id='$RUSTFS_ACCESS_KEY'
+          --from-literal=aws_secret_access_key='$RUSTFS_SECRET_KEY'
+        - >
+          kubectl create -n serving secret generic aws-keys
+          --from-literal=aws_access_key_id='$RUSTFS_ACCESS_KEY'
+          --from-literal=aws_secret_access_key='$RUSTFS_SECRET_KEY'
