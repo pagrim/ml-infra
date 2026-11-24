@@ -12,7 +12,6 @@ ports:
 pvcName: training-pvc
 training:
   runtimeName: resnet-torch
-  trainedModelUri: s3://ml-model/resnet18_cifar_20261123212651.pt
   image:
     name: ghcr.io/pagrim/resnet-training
     tag: f9069ad
