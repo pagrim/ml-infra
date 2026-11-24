@@ -36,6 +36,10 @@ spec:
               secretKeyRef:
                 name: aws-keys
                 key: aws_secret_access_key
+          {{- if .Values.training.trainedModelUri }}
+          - name: TRAINED_MODEL_URI
+            value: {{ .Values.training.trainedModelUri }}
+          {{- end }}
       imagePullSecrets:
         - name: ghcr-secret
 status: {}

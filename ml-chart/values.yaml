@@ -2,7 +2,7 @@ appName: ml
 numReplicas: 2
 image:
   name: ghcr.io/pagrim/resnet-inference
-  tag: 58feb9c
+  tag: f9069ad
   pullPolicy: IfNotPresent
 servingNamespace: serving
 trainingNamespace: training
@@ -14,7 +14,7 @@ training:
   runtimeName: resnet-torch
   image:
     name: ghcr.io/pagrim/resnet-training
-    tag: 58feb9c
+    tag: f9069ad
     pullPolicy: IfNotPresent
   # expected UID of the user, defined in the training image Dockerfile
   appGid: 1000

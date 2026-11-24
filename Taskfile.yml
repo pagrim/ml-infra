@@ -83,9 +83,9 @@ tasks:
       cmds:
         - >
           kubectl create -n training secret generic aws-keys
-          --from-literal=aws_access_key_id='$RUSTFS_ACCESS_KEY'
-          --from-literal=aws_secret_access_key='$RUSTFS_SECRET_KEY'
+          --from-literal=aws_access_key_id="$RUSTFS_ACCESS_KEY"
+          --from-literal=aws_secret_access_key="$RUSTFS_SECRET_KEY"
         - >
           kubectl create -n serving secret generic aws-keys
-          --from-literal=aws_access_key_id='$RUSTFS_ACCESS_KEY'
-          --from-literal=aws_secret_access_key='$RUSTFS_SECRET_KEY'
+          --from-literal=aws_access_key_id="$RUSTFS_ACCESS_KEY"
+          --from-literal=aws_secret_access_key="$RUSTFS_SECRET_KEY"
