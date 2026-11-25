@@ -50,6 +50,11 @@ tasks:
     cmds:
      - helm upgrade ml ml-chart
 
+  helm-upgrade-model:
+    desc: Upgrade helm release 'ml' from the chart ml-chart. Usage TRAINED_MODEL=s3://ml-model/... task helm-upgrade-model
+    cmds:
+     - helm upgrade ml ml-chart --set training.trainedModel={{.TRAINED_MODEL}}
+
   deploy-ingress:
     desc: Deploy ingress resource, intended for minikube deployment. Ensure the enable-minikube-ingress task has been run.
     cmds:
