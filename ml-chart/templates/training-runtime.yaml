@@ -9,7 +9,8 @@ metadata:
 spec:
   mlPolicy:
     numNodes: 1
-    torch: {}
+    torch:
+      numProcPerNode: 1
   template:
     spec:
       replicatedJobs:
