@@ -37,6 +37,8 @@ spec:
                         requests:
                           cpu: {{ .Values.training.resources.cpu | quote }}
                           memory: {{ .Values.training.resources.memory }}
+                        limits:
+                          cpu: {{ .Values.training.resources.cpuLimit }}
                       env:
                         - name: AWS_ENDPOINT_URL
                           value: {{ .Values.AWSEndpointUrl }}
