@@ -70,7 +70,7 @@ The images are tagged `local`, so the cluster uses the images loaded into miniku
 In the `training` namespace:
 
 - A PersistentVolumeClaim named `training-pvc`.
-- The `resnet-torch` TrainingRuntime. It runs `resnet-training:local` on a single node, requests 2 CPUs and 4Gi of memory by default, and mounts the PVC's `data`, `models` and `training_logs` subdirectories under `/app` in the training pod. It sets `fsGroup` to 1000 so the image's non-root user can write to the volume.
+- The `resnet-torch` TrainingRuntime. It runs the `resnet-training` image on a single node, requests 1 CPU (limit 2) and 4Gi of memory by default, and mounts the PVC's `data`, `models` and `training_logs` subdirectories under `/app` in the training pod. It sets `fsGroup` to 1000 so the image's non-root user can write to the volume.
 
 Training jobs are submitted from the resnet project (`task submit-training`), which uses this runtime.
 

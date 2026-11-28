@@ -22,6 +22,7 @@ training:
     - models
     - training_logs
   resources:
-    cpu: "2"
+    cpu: "1" # Training code not set up for multiple processes
+    cpuLimit: "2" # Let the node use more cpu if needed
     memory: 4Gi
 AWSEndpointUrl: http://rustfs-svc.rustfs.svc.cluster.local:9000
