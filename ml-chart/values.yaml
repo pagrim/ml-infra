@@ -9,6 +9,7 @@ trainingNamespace: training
 ports:
   targetPort: 8000
   port: 80
+pvcName: training-pvc
 training:
   runtimeName: resnet-torch
   image:
