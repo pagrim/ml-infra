@@ -9,6 +9,7 @@ trainingNamespace: training
 ports:
   targetPort: 8000
   port: 80
+pvcName: training-pvc
 training:
   runtimeName: resnet-torch
   image:
@@ -19,7 +20,6 @@ training:
   appGid: 1000
   persistedDirs:
     - data
-    - models
     - training_logs
   resources:
     cpu: "1" # Training code not set up for multiple processes

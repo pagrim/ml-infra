@@ -27,6 +27,10 @@ spec:
                   # Lets the image's non-root user write to the volume.
                   securityContext:
                     fsGroup: {{ .Values.training.appGid }}
+                  volumes:
+                    - name: training-storage
+                      persistentVolumeClaim:
+                        claimName: {{ .Values.pvcName }}
                   imagePullSecrets:
                     - name: ghcr-secret
                   containers:
