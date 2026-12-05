@@ -40,6 +40,4 @@ spec:
           - name: TRAINED_MODEL_URI
             value: {{ .Values.training.trainedModelUri }}
           {{- end }}
-      imagePullSecrets:
-        - name: ghcr-secret
 status: {}

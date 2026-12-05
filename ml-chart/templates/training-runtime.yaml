@@ -31,8 +31,6 @@ spec:
                     - name: training-storage
                       persistentVolumeClaim:
                         claimName: {{ .Values.pvcName }}
-                  imagePullSecrets:
-                    - name: ghcr-secret
                   containers:
                     - name: node
                       image: "{{ .Values.training.image.name }}:{{ .Values.training.image.tag }}"
