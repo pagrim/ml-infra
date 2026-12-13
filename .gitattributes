@@ -1,0 +1,4 @@
+# Linguist is used by github to compute the repo language
+# By default linguist considers yaml as data and therefore not detectable
+*.yaml linguist-detectable=true linguist-language=YAML
+*.yml  linguist-detectable=true linguist-language=YAML
