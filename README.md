@@ -74,6 +74,10 @@ In the `training` namespace:
 
 Training jobs are submitted from the resnet project (`task submit-training`), which uses this runtime.
 
+### Storage
+
+This repo also contains values for installing a `RustFS` chart in `rustfs/values.yaml`. `RustFS` is an S3 compatible storage system implemented in rust. It's used for storing model binary files after training and fetching those on startup for serving containers.
+
 ## Sending a request
 
 The Ingress routes requests for the host `model-serving.ml` to the inference service. To send a prediction request through minikube:
